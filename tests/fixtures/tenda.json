@@ -1,0 +1,252 @@
+{
+  "total_products": 13,
+  "products": [
+    {
+      "id": 42638,
+      "sku": "000000000000976763-PT",
+      "name": "Arroz Tipo 1 Select 1Kg",
+      "url": "https://tendaatacado.com.br/produto/arroz-tipo-1-select-1kg",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/976763.jpg",
+      "price": 4.09,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 10
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 10
+        }
+      ]
+    },
+    {
+      "id": 4456,
+      "sku": "000000000000952303-UN",
+      "name": "Arroz Tipo 1 Select 5Kg",
+      "url": "https://tendaatacado.com.br/produto/arroz-tipo-1-select-5kg-14830",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/952303.jpg",
+      "price": 16.89,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 500
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 500
+        }
+      ]
+    },
+    {
+      "id": 37299,
+      "sku": "000000000000905926-PT",
+      "name": "Arroz Tipo 1 Solito 5kg",
+      "url": "https://tendaatacado.com.br/produto/arroz-tipo-1-solito-5kg",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/905926.jpg",
+      "price": 20.89,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 500
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 500
+        }
+      ]
+    },
+    {
+      "id": 61554,
+      "sku": "000000000000095621-PT",
+      "name": "Arroz Tipo 1 Camil 2kg",
+      "url": "https://tendaatacado.com.br/produto/arroz-tipo-1-camil-2kg",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/95621-16-01-2025-09-42-39-255.jpg",
+      "price": 10.29,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 412
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 500
+        }
+      ]
+    },
+    {
+      "id": 3085,
+      "sku": "000000000000955501-PT",
+      "name": "Mistura para Bolo Dona Benta Cenoura 450g",
+      "url": "https://tendaatacado.com.br/produto/mistura-para-bolo-dona-benta-cenoura-450g-8901",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/955501_mini.png",
+      "price": 6.99,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "137",
+          "totalAvailable": 123
+        },
+        {
+          "branchId": "4",
+          "totalAvailable": 155
+        }
+      ]
+    },
+    {
+      "id": 60445,
+      "sku": "000000000000970478-BD",
+      "name": "Cenoura Bandeja 500g",
+      "url": "https://tendaatacado.com.br/produto/cenoura-bandeja-500g",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/970478-31-10-2024-11-42-37-496.jpg",
+      "price": 5.47,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "137",
+          "totalAvailable": 1
+        },
+        {
+          "branchId": "4",
+          "totalAvailable": 0
+        }
+      ]
+    },
+    {
+      "id": 4656,
+      "sku": "000000000000002429-BD",
+      "name": "Cenoura Saco 1kg",
+      "url": "https://tendaatacado.com.br/produto/cenoura-1kg-15831",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/2429-cenoura-03-08-2023-15-08-16-443.jpg",
+      "price": 6.59,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 500
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 500
+        }
+      ]
+    },
+    {
+      "id": 62009,
+      "sku": "000000000000946095-UN",
+      "name": "Bolo Cenoura com Chocolate Bauducco 200g",
+      "url": "https://tendaatacado.com.br/produto/bolo-cenoura-com-chocolate-bauducco-200g",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/946095-15-04-2025-11-52-04-159.jpg",
+      "price": 8.99,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "137",
+          "totalAvailable": 164
+        },
+        {
+          "branchId": "4",
+          "totalAvailable": 144
+        }
+      ]
+    },
+    {
+      "id": 64959,
+      "sku": "000000000000948339-UN",
+      "name": "Ovo de Codorna em Conserva D Rei - 300g",
+      "url": "https://tendaatacado.com.br/produto/ovo-de-codorna-em-conserva-d-rei-300g",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/000000000000948339-un-15-12-2025-14-31-48-962.jpg",
+      "price": 17.09,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "137",
+          "totalAvailable": 86
+        },
+        {
+          "branchId": "4",
+          "totalAvailable": 116
+        }
+      ]
+    },
+    {
+      "id": 1784,
+      "sku": "000000000000976229-BD",
+      "name": "Ovos Extra Vermelho 20 Unidades",
+      "url": "https://tendaatacado.com.br/produto/ovos-extra-vermelho-20-unidades-2503",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/976229-ovos-extra-vermelho-pvc-20un-03-08-2023-14-12-48-346.jpg",
+      "price": 14.9,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "137",
+          "totalAvailable": 7
+        },
+        {
+          "branchId": "4",
+          "totalAvailable": 17
+        }
+      ]
+    },
+    {
+      "id": 1509,
+      "sku": "000000000000955482-ES",
+      "name": "Ovos Grandes Vermelhos 12 Unidades",
+      "url": "https://tendaatacado.com.br/produto/ovos-grandes-vermelhos-12-unidades-1583",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/1509.jpg",
+      "price": 8.79,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 0
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 51
+        }
+      ]
+    },
+    {
+      "id": 1507,
+      "sku": "000000000000955195-BD",
+      "name": "Ovos Grandes Vermelhos  30 Unidades",
+      "url": "https://tendaatacado.com.br/produto/ovos-grandes-vermelhos-30-unidades-1570",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/1507.jpg",
+      "price": 21.9,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 51
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 60
+        }
+      ]
+    },
+    {
+      "id": 1234,
+      "sku": "000000000000137448-PT",
+      "name": "Arroz Momiji Camil 5kg",
+      "url": "https://tendaatacado.com.br/produto/arroz-momiji-camil-5kg-751",
+      "thumbnail": "https://d3gdr9n5lqb5z7.cloudfront.net/fotos/1234.jpg",
+      "price": 48.9,
+      "availability": "in_stock",
+      "inventory": [
+        {
+          "branchId": "4",
+          "totalAvailable": 0
+        },
+        {
+          "branchId": "137",
+          "totalAvailable": 0
+        }
+      ]
+    }
+  ]
+}

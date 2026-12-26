@@ -1,0 +1,142 @@
+{
+  "products": [
+    {
+      "productId": "7392",
+      "productName": "Patinho Combo de 1,5kg a 2,2kg",
+      "link": "/patinho-combo-kg/p",
+      "items": [
+        {
+          "images": [
+            {
+              "imageUrl": "https://swiftbr.vtexassets.com/arquivos/ids/216942/623967-patinho-combo_inn.jpg?v=639147965379430000"
+            }
+          ],
+          "sellers": [
+            {
+              "sellerId": "1",
+              "commertialOffer": {
+                "Price": 49.9,
+                "AvailableQuantity": 10000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "7322",
+      "productName": "Bife de Patinho Swift 1kg",
+      "link": "/bife-de-patinho-swift-1kg-1/p",
+      "items": [
+        {
+          "images": [
+            {
+              "imageUrl": "https://swiftbr.vtexassets.com/arquivos/ids/219029/623439-bife-de-patinho_inn.jpg?v=639225785079770000"
+            }
+          ],
+          "sellers": [
+            {
+              "sellerId": "1",
+              "commertialOffer": {
+                "Price": 56.9,
+                "AvailableQuantity": 10000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "4958",
+      "productName": "Bife de Patinho Swift 1kg",
+      "link": "/bife-de-patinho-swift-1kg/p",
+      "items": [
+        {
+          "images": [
+            {
+              "imageUrl": "https://swiftbr.vtexassets.com/arquivos/ids/219583/621648-bife-de-patinho_inn.jpg?v=639270054800300000"
+            }
+          ],
+          "sellers": [
+            {
+              "sellerId": "1",
+              "commertialOffer": {
+                "Price": 56.9,
+                "AvailableQuantity": 10000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "4753",
+      "productName": "Carne Moída de Patinho Swift 1kg",
+      "link": "/carne-moida-de-patinho-swift-1kg/p",
+      "items": [
+        {
+          "images": [
+            {
+              "imageUrl": "https://swiftbr.vtexassets.com/arquivos/ids/214867/621397-carne-moida-de-patinho_inn.jpg?v=639084109078800000"
+            }
+          ],
+          "sellers": [
+            {
+              "sellerId": "1",
+              "commertialOffer": {
+                "Price": 55.9,
+                "AvailableQuantity": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "1885",
+      "productName": "Cubos de Patinho Swift 500g",
+      "link": "/cubos-de-patinho-swift-500g/p",
+      "items": [
+        {
+          "images": [
+            {
+              "imageUrl": "https://swiftbr.vtexassets.com/arquivos/ids/214239/618212-cubos-de-patinho_inn.jpg?v=639064132810270000"
+            }
+          ],
+          "sellers": [
+            {
+              "sellerId": "1",
+              "commertialOffer": {
+                "Price": 29.9,
+                "AvailableQuantity": 10000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "160",
+      "productName": "Carne Moída de Patinho Swift 500g",
+      "link": "/carne-moida-de-patinho-swift-500g/p",
+      "items": [
+        {
+          "images": [
+            {
+              "imageUrl": "https://swiftbr.vtexassets.com/arquivos/ids/212878/616484-carne-moida-de-patinho_inn.jpg?v=639009117857430000"
+            }
+          ],
+          "sellers": [
+            {
+              "sellerId": "1",
+              "commertialOffer": {
+                "Price": 29.9,
+                "AvailableQuantity": 10000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
