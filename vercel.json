@@ -1,4 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["gru1"],
   "buildCommand": "bun run db:deploy && bun run db:generate && bun run build"
 }
