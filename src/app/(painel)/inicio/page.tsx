@@ -23,8 +23,8 @@ export const metadata: Metadata = { title: 'Início' }
 
 export const maxDuration = 180
 
-export default async function HomePage({ searchParams }: PageProps<'/inicio'>) {
-  const [data, { dia }] = await Promise.all([getWeek(), searchParams])
+export default async function HomePage() {
+  const data = await getWeek()
 
   if (!data) {
     return (
@@ -48,8 +48,6 @@ export default async function HomePage({ searchParams }: PageProps<'/inicio'>) {
   }
 
   const { today, week, recipes, planned, replaceable, budget } = data
-  const day = week.find(({ date }) => date === dia) ?? week[0]
-  const { long, number } = dayLabels(day.date, today)
   const isOver = budget.limit !== null && budget.spent + budget.toBuy > budget.limit
 
   const expensive = week
@@ -77,33 +75,36 @@ export default async function HomePage({ searchParams }: PageProps<'/inicio'>) {
         <>
           <BudgetBar budget={budget} />
           {isOver && expensive.length > 0 && <ExpensiveMeals meals={expensive} />}
-          <DayStrip days={week.map(({ date }) => date)} selected={day.date} today={today} />
-          <section className="mt-7 max-w-2xl">
-            <h2 className="text-xl font-semibold tracking-tight">
-              {long}, dia {number}
-            </h2>
-            {day.slots.length ? (
-              <ul>
-                {day.slots.map((slot) => (
-                  <MealSlot
-                    key={`${day.date}-${slot.meal}`}
-                    date={day.date}
-                    slot={slot}
-                    recipes={recipes}
-                    submissionId={crypto.randomUUID()}
-                  />
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-3 text-muted-foreground">
-                Sem refeições neste dia. Mude os dias em{' '}
-                <Link href="/preferencias" className="text-foreground underline underline-offset-3">
-                  Preferências
-                </Link>
-                .
-              </p>
-            )}
-          </section>
+          <DayStrip
+            today={today}
+            days={week.map(({ date, slots }) => ({
+              date,
+              meals: slots.length ? (
+                <ul>
+                  {slots.map((slot) => (
+                    <MealSlot
+                      key={slot.meal}
+                      date={date}
+                      slot={slot}
+                      recipes={recipes}
+                      submissionId={crypto.randomUUID()}
+                    />
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-muted-foreground">
+                  Sem refeições neste dia. Mude os dias em{' '}
+                  <Link
+                    href="/preferencias"
+                    className="text-foreground underline underline-offset-3"
+                  >
+                    Preferências
+                  </Link>
+                  .
+                </p>
+              ),
+            }))}
+          />
         </>
       ) : (
         <Empty className="mt-10">
