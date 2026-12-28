@@ -16,6 +16,7 @@ import { runAction } from '@/lib/run-action'
 import { shoppingNeed } from '@/lib/shopping-need'
 import { ensureCatalogRecipe } from '@/lib/store-recipe'
 import { isLeftover, isSameSlot, planWeek, weekFrom } from '@/lib/week'
+import { createWeekPrice } from '@/lib/week-price'
 
 export async function swapMeal(id: string, onlyCheaper = false) {
   return runAction(async (userId) => {
@@ -122,6 +123,15 @@ export async function swapMeal(id: string, onlyCheaper = false) {
       ),
       preferences,
       book,
+      budget: {
+        ...createWeekPrice({
+          source: { ...source, meals: source.meals.filter((meal) => !isSwapped(meal.id)) },
+          portions,
+          people: preferences.people,
+          shelf,
+        }),
+        limit: Number.POSITIVE_INFINITY,
+      },
     })
 
     const slot = slots.find((item) => isSameSlot(item, currentSlot))

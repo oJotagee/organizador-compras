@@ -8,6 +8,7 @@ import { loadShelf } from '@/lib/load-shelf'
 import { prisma } from '@/lib/prisma'
 import { costLabel, recipeCost } from '@/lib/recipe-cost'
 import { isRecordId } from '@/lib/record-id'
+import { hasAtHome } from '@/lib/similar-ingredients'
 
 export const getRecipe = cache(async (id: string) => {
   const userId = await requireUserId()
@@ -36,14 +37,13 @@ export const getRecipe = cache(async (id: string) => {
   if (!recipe) return null
 
   const { book, shelf } = await loadShelf(userId)
-  const keys = recipe.ingredients.flatMap(({ ingredientKey }) => ingredientKey ?? [])
 
   const pantry = await prisma.pantryItem.findMany({
-    where: { userId, ingredientKey: { in: keys } },
+    where: { userId },
     select: { ingredientKey: true },
   })
 
-  const owned = new Set(pantry.map(({ ingredientKey }) => ingredientKey))
+  const owned = pantry.map(({ ingredientKey }) => ingredientKey)
 
   const amounts = recipe.ingredients.map(({ name, ingredientKey, quantity, unit }) => ({
     name,
@@ -59,7 +59,7 @@ export const getRecipe = cache(async (id: string) => {
       ({ ingredientKey, quantity: _, unit: __, ...ingredient }) => ({
         ...ingredient,
         photo: book.get(ingredientKey)?.photo ?? null,
-        isOwned: ingredientKey !== null && owned.has(ingredientKey),
+        isOwned: hasAtHome(ingredientKey, owned),
       }),
     ),
   }

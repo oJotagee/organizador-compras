@@ -1,6 +1,7 @@
 import { convert } from './convert'
 import { type IngredientBook, ingredientNameKey, splitNames } from './ingredients'
 import type { Quantity, QuantityUnit } from './quantity'
+import { convertBetween, isSimilar } from './similar-ingredients'
 
 type Measured = { quantity: number | null; unit: QuantityUnit | null }
 
@@ -112,32 +113,57 @@ export function shoppingNeed({ meals, drinks, pantry, book }: NeedInput): Need[]
     groupOf(name, null, true).parts.push({ value: quantity, unit: 'UN' })
   }
 
-  const stockOf = (itemKey: string) =>
-    pantry.filter((item) => {
-      const key = book.get(item.ingredientKey)?.key ?? book.find(item.name)?.key ?? null
+  const stock = pantry.map((item) => {
+    const key = book.get(item.ingredientKey)?.key ?? book.find(item.name)?.key ?? null
 
-      return itemKeyOf(item.name, key) === itemKey
-    })
+    return { key, itemKey: itemKeyOf(item.name, key), left: toQuantity(item) }
+  })
 
-  return [...groups.values()].flatMap(({ parts, isVague, ...group }): Need[] => {
-    const stock = stockOf(group.itemKey)
-    const total = sumParts(parts, group.ingredientKey)
+  type Stock = (typeof stock)[number]
 
-    if (!total) {
-      return isVague && !stock.length ? [{ ...group, quantity: null, isPartial: false }] : []
+  const take = (needed: Quantity, key: string | null, items: Stock[]) => {
+    let { value } = needed
+
+    for (const item of items) {
+      if (!item.left || value <= 0) continue
+
+      const wanted = convertBetween({ ...needed, value }, item.left.unit, key, item.key)
+
+      if (!wanted) continue
+
+      const used = Math.min(item.left.value, wanted.value)
+
+      item.left = { ...item.left, value: item.left.value - used }
+      value *= 1 - used / wanted.value
     }
 
-    const owned = stock.reduce((sum, item) => {
-      const quantity = toQuantity(item)
+    return { ...needed, value: round(value) }
+  }
 
-      return sum + ((quantity && convert(quantity, total.unit, group.ingredientKey)?.value) || 0)
-    }, 0)
+  const ownOf = ({ itemKey }: Pick<Need, 'itemKey'>) =>
+    stock.filter((item) => item.itemKey === itemKey)
 
-    const value = round(total.value - owned)
+  const withOwn = [...groups.values()].map(({ parts, isVague, ...group }) => {
+    const total = sumParts(parts, group.ingredientKey)
+    const missing = total && take(total, group.ingredientKey, ownOf(group))
+
+    return { group, total, missing, isVague }
+  })
+
+  return withOwn.flatMap(({ group, total, missing, isVague }): Need[] => {
+    const similar = stock.filter(({ key }) => isSimilar(key, group.ingredientKey))
+
+    if (!total || !missing) {
+      const isCovered = ownOf(group).length > 0 || similar.length > 0
+
+      return isVague && !isCovered ? [{ ...group, quantity: null, isPartial: false }] : []
+    }
+
+    const { value, unit } = take(missing, group.ingredientKey, similar)
 
     if (value <= 0) return []
 
-    return [{ ...group, quantity: { value, unit: total.unit }, isPartial: total.missed > 0 }]
+    return [{ ...group, quantity: { value, unit }, isPartial: total.missed > 0 }]
   })
 }
 

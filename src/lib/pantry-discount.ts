@@ -1,5 +1,5 @@
-import { convert } from './convert'
 import { formatQuantity, type QuantityUnit } from './quantity'
+import { convertBetween, isSimilar } from './similar-ingredients'
 
 type Measured = {
   ingredientKey: string | null
@@ -29,12 +29,22 @@ export function planDiscount(ingredients: Measured[], pantry: StockItem[], facto
 
     let missing = quantity * factor
 
-    for (const item of stock) {
-      if (item.ingredientKey !== ingredientKey || !item.unit || !item.quantity) continue
+    const usable = [
+      ...stock.filter((item) => item.ingredientKey === ingredientKey),
+      ...stock.filter((item) => isSimilar(item.ingredientKey, ingredientKey)),
+    ]
 
-      const wanted = convert({ value: missing, unit }, item.unit, ingredientKey)
+    for (const item of usable) {
+      if (!item.unit || !item.quantity) continue
 
-      if (!wanted) continue
+      const wanted = convertBetween(
+        { value: missing, unit },
+        item.unit,
+        ingredientKey,
+        item.ingredientKey,
+      )
+
+      if (!wanted?.value) continue
 
       const available = discounts.get(item.id)?.after ?? item.quantity
 

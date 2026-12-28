@@ -144,3 +144,18 @@ test('separa o que as receitas pedem e a geladeira já cobre', () => {
   expect(names(need({ meals, pantry }))).toEqual(['Tomate'])
   expect(ownedNeeds({ meals, drinks: [], pantry: [], book })).toEqual([])
 })
+
+test('ingrediente parecido em casa cobre o da receita, sem contar duas vezes', () => {
+  const pantry = [item('Cebola-roxa', '300 g'), item('Penne', '500 g'), item('Tilápia', '2 un')]
+
+  const missing = (...ingredients: ReturnType<typeof item>[]) =>
+    need({ meals: [meal('a', ingredients)], pantry }).map(({ name, quantity }) => [
+      name,
+      quantity?.value,
+    ])
+
+  expect(missing(item('Cebola', '2'), item('Macarrão', '180 g'))).toEqual([])
+  expect(missing(item('Filé de panga', '240 g'))).toEqual([])
+  expect(missing(item('Cebola', '2'), item('Cebola-roxa', '1'))).toEqual([['Cebola', 1]])
+  expect(missing(item('Lasanha', '200 g'))).toHaveLength(1)
+})

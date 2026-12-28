@@ -66,20 +66,20 @@ export async function generateWeek() {
         0,
       )
 
-      const pricing = preferences.weeklyBudget
-        ? {
-            ...createWeekPrice({
-              source: {
-                ...shopping.source,
-                meals: shopping.source.meals.filter(({ id }) => keptIds.has(id)),
-              },
-              portions,
-              people: preferences.people,
-              shelf,
-            }),
-            limit: preferences.weeklyBudget - shopping.spent - extrasCents,
-          }
-        : undefined
+      const pricing = {
+        ...createWeekPrice({
+          source: {
+            ...shopping.source,
+            meals: shopping.source.meals.filter(({ id }) => keptIds.has(id)),
+          },
+          portions,
+          people: preferences.people,
+          shelf,
+        }),
+        limit: preferences.weeklyBudget
+          ? preferences.weeklyBudget - shopping.spent - extrasCents
+          : Number.POSITIVE_INFINITY,
+      }
 
       const { slots, missing, created } = await fillWeek({
         days,

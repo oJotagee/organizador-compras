@@ -10,6 +10,7 @@ import { requireUserId } from '@/lib/current-user'
 import { loadIngredientBook } from '@/lib/custom-ingredients'
 import { loadPreferences } from '@/lib/load-preferences'
 import { prisma } from '@/lib/prisma'
+import { hasAtHome } from '@/lib/similar-ingredients'
 import { rejectionsOf } from '@/lib/week'
 
 export async function getCatalogDetail(slug: string) {
@@ -28,7 +29,7 @@ export async function getCatalogDetail(slug: string) {
     }),
   ])
 
-  const owned = new Set(pantry.map(({ ingredientKey }) => ingredientKey))
+  const owned = pantry.map(({ ingredientKey }) => ingredientKey)
 
   return {
     ...recipe,
@@ -45,7 +46,7 @@ export async function getCatalogDetail(slug: string) {
         name,
         originalText,
         photo: item?.photo ?? null,
-        isOwned: item ? owned.has(item.key) : false,
+        isOwned: hasAtHome(item?.key ?? null, owned),
       }
     }),
   }

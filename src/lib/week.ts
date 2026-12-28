@@ -52,6 +52,7 @@ const MAX_WITHOUT_RICE = 2
 const DAY_MS = 86_400_000
 const MAX_REPEATS = 2
 const MAX_STARTS = 12
+const EXTRA_STEP = 500
 const TIERS = { LIBRARY: 0, CATALOG: 1, AI: 2 }
 
 const addDays = (date: string, days: number) =>
@@ -268,12 +269,21 @@ function planOnce(input: PlanInput): Plan & { total: number } {
       .filter((other) => unit.some((slot) => isNear(other, slot)))
       .flatMap(({ ref }) => byRef.get(ref)?.meats ?? [])
 
+    const fresh = filled.slice(kept.length).map(({ ref }) => ref)
+    const spent = budget?.costOf(fresh) ?? 0
+
+    const extraCost = ({ ref }: Option) =>
+      budget
+        ? Math.floor((budget.costOf([...fresh, ...unit.map(() => ref)]) - spent) / EXTRA_STEP)
+        : 0
+
     const rank = (candidate: Option) => [
       Number(unit.some(isWorkday) !== isEasy(candidate, filled)),
       filled.filter(({ ref }) => ref === candidate.ref).length,
+      -candidate.rescues,
+      extraCost(candidate),
       TIERS[candidate.source],
       Number(previous.includes(candidate.ref)),
-      -candidate.rescues,
       candidate.meats.filter((meat) => meatsNearby.includes(meat)).length,
       Number(!candidate.cuisine || !preferences.cuisines.includes(candidate.cuisine)),
       candidate.order,

@@ -7,6 +7,7 @@ import { recipeCost } from './recipe-cost'
 import { recipeNeeds } from './recipe-needs'
 import { isSameDish } from './same-dish'
 import type { StockItem } from './shopping-need'
+import { hasAtHome } from './similar-ingredients'
 import { rejectionsOf } from './week'
 
 type Home = { stock: StockItem[]; shelf: Shelf; maxCents: number | null }
@@ -33,8 +34,8 @@ function fitsHome(
   const keyOf = (item: { name: string; ingredientKey: string | null }) =>
     book.get(item.ingredientKey)?.key ?? book.find(item.name)?.key
 
-  const owned = new Set(stock.map(keyOf))
-  const usesStock = needs.some((need) => need.ingredientKey && owned.has(need.ingredientKey))
+  const owned = stock.map((item) => keyOf(item) ?? null)
+  const usesStock = needs.some((need) => hasAtHome(need.ingredientKey, owned))
 
   if (!usesStock) return false
 

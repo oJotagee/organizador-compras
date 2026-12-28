@@ -92,3 +92,13 @@ test('desfazer não mexe em alimento com a medida trocada', () => {
   expect(restoredStock(discount, { quantity: 2, unit: 'UN' })).toBeNull()
   expect(restoredStock(discount, { quantity: null, unit: null })).toBeNull()
 })
+
+test('desconta do parecido quando o exato não basta', () => {
+  const onion = { ...need('cebola', 2), unit: 'UN' as const }
+  const pantry = [item('roxa', 'cebola-roxa', 1000), item('branca', 'cebola', 150)]
+
+  expect(planDiscount([onion], pantry, 1)).toEqual([
+    { itemId: 'branca', before: 150, after: 0 },
+    { itemId: 'roxa', before: 1000, after: 850 },
+  ])
+})

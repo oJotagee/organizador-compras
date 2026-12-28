@@ -257,3 +257,16 @@ test('de segunda a sexta o arroz aparece mais que o macarrão', () => {
   expect([...refs].filter((ref) => ref.startsWith('m')).length).toBeLessThanOrEqual(2)
   expect(slots).toHaveLength(10)
 })
+
+test('prefere o prato que já dá para fazer com o que tem em casa', () => {
+  const home = ['c1', 'c2', 'c3', 'c4']
+  const costOf = (refs: string[]) => new Set(refs.filter((ref) => !home.includes(ref))).size * 1000
+
+  const dishes = [...many(), ...home.map((ref) => recipe(ref, { source: 'CATALOG' }))]
+  const { slots } = plan(dishes, {
+    change: { meals: ['DINNER'] },
+    budget: { limit: Number.POSITIVE_INFINITY, costOf },
+  })
+
+  expect(new Set(slots.map(({ ref }) => ref)).intersection(new Set(home)).size).toBe(4)
+})
